@@ -132,8 +132,18 @@
   display: none;
 }
 
-.color_sand {
-  color: var(--color-accent-sand);
+.color {
+  &_sand {
+    color: var(--color-accent-sand);
+  }
+
+  &_dark {
+    color: var(--color-dark);
+  }
+
+  &_white {
+    color: var(--color-white);
+  }
 }
 
 .text {

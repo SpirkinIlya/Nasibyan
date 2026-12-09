@@ -1,0 +1,37 @@
+{% from "blocks/button/button.njk" import button %}
+{% macro mkExpert(data) %}
+<div class="mk-expert {{ data.class or '' }}">
+    {% if data.stats %}
+    <ul class="mk-expert__stats">
+        {% for item in data.stats %}
+        <li class="mk-expert__stat">
+            <div class="mk-expert__value">{{ item.value }}</div>
+            <div class="mk-expert__label">{{ item.label }}</div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <div class="mk-expert__content">
+        {% if data.quote %}
+        <blockquote class="mk-expert__quote">
+            {{ data.quote }}
+        </blockquote>
+        {% endif %}
+
+        {% if data.text %}
+        <div class="mk-expert__text">{{ data.text }}</div>
+        {% endif %}
+
+        {% if data.author %}
+        <div class="mk-expert__author">{{ data.author }}</div>
+        {% endif %}
+
+        {% if data.button %}
+        <div class="mk-expert__action">
+            {{ button(data.button) }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endmacro %}

@@ -1,0 +1,21 @@
+{% macro mk(data = {}) %}
+{% set classes = "mk" %}
+{% set classes = classes + " mk_theme_" + (data.theme or "light") %}
+
+<section class="{{ classes }} {{ data.class or '' }}" {% if data.attrs %}{{ data.attrs | safe }}{% endif %}>
+    <div class="container mk__container">
+        {% if data.label or data.title %}
+        <div class="mk__header">
+            {% if data.label %}
+            <span class="mk__label">{{ data.label }}</span>
+            {% endif %}
+
+            {% if data.title %}
+            <h2 class="mk__title">{{ data.title }}</h2>
+            {% endif %}
+        </div>
+        {% endif %}
+        {{ caller() }}
+    </div>
+</section>
+{% endmacro %}

@@ -80,6 +80,24 @@ h6 {
   font-weight: var(--font-weight-medium);
 }
 
+.font_body_32L {
+  font-family: var(--font-secondary);
+  font-weight: 300;
+  font-size: 25px;
+  line-height: 120%;
+
+  @media (min-width:768px) {
+    font-size: 32px;
+  }
+}
+
+.font_body_26R {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 120%;
+}
+
 .font_body_20R {
   font-family: var(--font-primary);
   font-weight: 400;

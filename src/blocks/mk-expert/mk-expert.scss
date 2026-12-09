@@ -1,0 +1,106 @@
+.mk-expert {
+    --mk-expert-border: #b7a186;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    font-family: var(--font-primary);
+    color: var(--color-dark);
+
+    &__stats {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__stat {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 12px;
+        border-top: 1px solid var(--mk-expert-border);
+    }
+
+    &__value {
+        font-family: var(--font-secondary);
+        font-weight: 300;
+        font-size: 40px;
+        line-height: 120%;
+        color: #5a4025;
+    }
+
+    &__label {
+        font-weight: 300;
+        font-size: 16px;
+        line-height: 160%;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    &__quote {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin: 0;
+        font-size: 25px;
+        font-weight: 300;
+        line-height: 1.2;
+        font-family: var(--font-secondary);
+
+        &::before {
+            content: "\201C";
+            font-size: 48px;
+            line-height: 1;
+            font-family: var(--font-secondary);
+        }
+    }
+
+    &__text {
+        font-size: 20px;
+        font-weight: 300;
+        line-height: 1.6;
+    }
+
+    &__author {
+        font-size: 22px;
+        font-weight: 300;
+        line-height: 1.2;
+        font-family: var(--font-secondary);
+    }
+
+    &__action {
+        display: flex;
+        align-items: center;
+    }
+
+    @media (min-width: 768px) {
+        gap: 40px;
+
+        &__stats {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        &__value {
+            font-size: 56px;
+        }
+
+        &__content {
+            max-width: 75%;
+            gap: 16px;
+        }
+
+        &__quote {
+            font-size: 36px;
+            gap: 32px;
+        }
+    }
+}

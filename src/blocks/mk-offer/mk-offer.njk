@@ -1,0 +1,43 @@
+{% from "blocks/button/button.njk" import button %}
+
+{% macro mkOffer(data) %}
+<div class="mk-offer {{ data.class or '' }}">
+    <ul class="mk-offer__list">
+        {% for item in data.items %}
+        <li class="mk-offer__item">
+            {{ item }}
+        </li>
+        {% endfor %}
+    </ul>
+
+    <div class="mk-offer__card">
+        {% if data.label %}
+        <div class="mk-offer__label">{{ data.label }}</div>
+        {% endif %}
+
+        <div class="mk-offer__prices">
+            {% if data.oldPrice %}
+            <del class="mk-offer__old-price">{{ data.oldPrice }}</del>
+            {% endif %}
+
+            <div class="mk-offer__price">{{ data.price }}</div>
+        </div>
+
+        {% if data.description %}
+        <div class="mk-offer__description">
+            {{ data.description }}
+        </div>
+        {% endif %}
+
+        {% if data.button %}
+        <div class="mk-offer__action">
+            {{ button(data.button) }}
+        </div>
+        {% endif %}
+
+        {% if data.note %}
+        <div class="mk-offer__note">{{ data.note }}</div>
+        {% endif %}
+    </div>
+</div>
+{% endmacro %}

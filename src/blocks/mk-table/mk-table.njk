@@ -1,0 +1,34 @@
+{% macro mkTable(data) %}
+{% set classes = "mk-table" %}
+{% if data.class %} {% set classes = classes + " " + data.class %} {% endif %}
+
+<table class="{{ classes }}" role="table">
+    <thead class="mk-table__head" role="rowgroup">
+        <tr class="mk-table__row" role="row">
+            <th class="mk-table__corner" scope="col" role="columnheader" aria-label="Критерий"></th>
+
+            {% for column in data.columns %}
+            <th class="mk-table__heading" scope="col" role="columnheader">
+                {{ column }}
+            </th>
+            {% endfor %}
+        </tr>
+    </thead>
+
+    <tbody class="mk-table__body" role="rowgroup">
+        {% for item in data.items %}
+        <tr class="mk-table__row" role="row">
+            <th class="mk-table__title" scope="row" role="rowheader">
+                {{ item.title }}
+            </th>
+
+            {% for value in item.values %}
+            <td class="mk-table__cell" role="cell">
+                {{ value }}
+            </td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endmacro %}

@@ -1,0 +1,81 @@
+{% from "blocks/button/button.njk" import button %}
+{% macro mkHero(data) %}
+<div class="mk-hero {{ data.class or '' }}">
+    <div class="mk-hero__main">
+        <div class="mk-hero__header">
+            <h1 class="mk-hero__title">{{ data.title }}</h1>
+
+            {% if data.subtitle %}
+            <div class="mk-hero__subtitle">
+                {{ data.subtitle }}
+            </div>
+            {% endif %}
+        </div>
+
+        {% if data.price %}
+        <div class="mk-hero__price">{{ data.price }}</div>
+        {% endif %}
+
+        {% if data.items %}
+        <ul class="mk-hero__list">
+            {% for item in data.items %}
+            <li class="mk-hero__item">
+                <div class="mk-hero__item-title">
+                    {{ item.title }}
+                </div>
+
+                {% if item.text %}
+                <div class="mk-hero__item-text">
+                    {{ item.text }}
+                </div>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% if data.button or data.note %}
+        <div class="mk-hero__footer">
+            {% if data.button %}
+            {{ button(data.button) }}
+            {% endif %}
+
+            {% if data.note %}
+            <div class="mk-hero__note">{{ data.note }}</div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    {% if data.expert %}
+    <div class="mk-hero__expert">
+        {% if data.expert.image %}
+        <img class="mk-hero__image" src="{{ data.expert.image | url }}" alt="{{ data.expert.name or '' }}"
+            fetchpriority="high">
+        {% endif %}
+
+        {% if data.expert.quote %}
+        <blockquote class="mk-hero__quote">
+            {{ data.expert.quote }}
+        </blockquote>
+        {% endif %}
+
+        {% if data.expert.name or data.expert.position %}
+        <div class="mk-hero__author">
+            {% if data.expert.name %}
+            <div class="mk-hero__name">
+                {{ data.expert.name }}
+            </div>
+            {% endif %}
+
+            {% if data.expert.position %}
+            <div class="mk-hero__position">
+                {{ data.expert.position }}
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endmacro %}

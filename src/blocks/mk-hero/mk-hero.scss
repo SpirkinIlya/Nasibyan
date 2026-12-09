@@ -1,0 +1,145 @@
+.mk-hero {
+    --mk-hero-border: rgba(128, 128, 128, 0.2);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    font-family: var(--font-primary);
+    color: var(--color-white);
+
+    &__main,
+    &__expert,
+    &__header,
+    &__footer,
+    &__author,
+    &__item {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    &__main,
+    &__expert {
+        gap: 24px;
+        align-items: flex-start;
+    }
+
+    &__header,
+    &__footer {
+        gap: 12px;
+    }
+
+    &__title {
+        margin: 0;
+        font-weight: 300;
+        font-size: 40px;
+        line-height: 120%;
+        text-transform: uppercase;
+    }
+
+    &__subtitle,
+    &__price {
+        color: var(--color-accent-sand);
+    }
+
+    &__subtitle,
+    &__item-text,
+    &__note,
+    &__position {
+        font-weight: 300;
+        font-size: 16px;
+        line-height: 160%;
+        color: #cebdb0;
+    }
+
+    &__price {
+        font-family: var(--font-secondary);
+        font-weight: 300;
+        font-size: 40px;
+        line-height: 120%;
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__item {
+        gap: 8px;
+        padding-top: 12px;
+        border-top: 1px solid var(--mk-hero-border);
+    }
+
+    &__item-title {
+        font-weight: 400;
+        font-size: 26px;
+        line-height: 120%;
+    }
+
+    &__item-text,
+    &__note,
+    &__position {
+        color: #cebdb0;
+    }
+
+    &__footer {
+        align-items: flex-start;
+    }
+
+    &__image {
+        display: block;
+        align-self: center;
+        width: 70%;
+        max-width: 320px;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    &__quote,
+    &__name {
+        font-weight: 300;
+        font-size: 25px;
+        line-height: 120%;
+        font-family: var(--font-secondary);
+    }
+
+    &__quote {
+        margin: 0;
+    }
+
+    &__author {
+        gap: 4px;
+    }
+
+    @media (min-width: 1200px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px;
+        align-items: start;
+
+        &__title {
+            font-size: 56px;
+        }
+
+        &__price {
+            font-size: 56px;
+        }
+
+        &__list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        &__image {
+            width: 50%;
+        }
+
+        &__quote {
+            font-size: 32px;
+        }
+    }
+}
