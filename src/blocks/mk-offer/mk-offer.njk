@@ -2,26 +2,71 @@
 
 {% macro mkOffer(data) %}
 <div class="mk-offer {{ data.class or '' }}">
-    <ul class="mk-offer__list">
-        {% for item in data.items %}
-        <li class="mk-offer__item">
-            {{ item }}
-        </li>
-        {% endfor %}
-    </ul>
+    <div class="mk-offer__content">
+        {% if data.items %}
+        <ul class="mk-offer__list">
+            {% for item in data.items %}
+            <li class="mk-offer__item">
+                {{ item }}
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% if data.gift %}
+        <div class="mk-offer__gift">
+            {% if data.gift.label %}
+            <div class="mk-offer__label">
+                {{ data.gift.label }}
+            </div>
+            {% endif %}
+
+            {% if data.gift.title %}
+            <h3 class="mk-offer__gift-title">
+                {{ data.gift.title }}
+            </h3>
+            {% endif %}
+
+            {% if data.gift.text %}
+            <div class="mk-offer__description">
+                {{ data.gift.text }}
+            </div>
+            {% endif %}
+
+            {% if data.gift.note %}
+            <div class="mk-offer__note">
+                {{ data.gift.note }}
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
 
     <div class="mk-offer__card">
         {% if data.label %}
-        <div class="mk-offer__label">{{ data.label }}</div>
+        <div class="mk-offer__label">
+            {{ data.label }}
+        </div>
         {% endif %}
 
         <div class="mk-offer__prices">
             {% if data.oldPrice %}
-            <del class="mk-offer__old-price">{{ data.oldPrice }}</del>
+            <del class="mk-offer__old-price">
+                {{ data.oldPrice }}
+            </del>
             {% endif %}
 
-            <div class="mk-offer__price">{{ data.price }}</div>
+            <div class="mk-offer__price">
+                {{ data.price }}
+            </div>
         </div>
+
+        {% if data.deadline %}
+        <div class="mk-offer__timer" data-countdown="{{ data.deadline }}" hidden>
+            Цена действует ещё
+            <span class="mk-offer__timer-value" data-countdown-value></span>
+        </div>
+        {% endif %}
 
         {% if data.description %}
         <div class="mk-offer__description">
@@ -36,7 +81,9 @@
         {% endif %}
 
         {% if data.note %}
-        <div class="mk-offer__note">{{ data.note }}</div>
+        <div class="mk-offer__note">
+            {{ data.note }}
+        </div>
         {% endif %}
     </div>
 </div>

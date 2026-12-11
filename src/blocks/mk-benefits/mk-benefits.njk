@@ -1,0 +1,21 @@
+{% from "blocks/button/button.njk" import button %}
+
+{% macro mkBenefits(data) %}
+<div class="mk-benefits {{ data.class or '' }}">
+    {% if data.items %}
+    <ul class="mk-benefits__list">
+        {% for item in data.items %}
+        <li class="mk-benefits__item">
+            {{ item }}
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if data.button %}
+    <div class="mk-benefits__action">
+        {{ button(data.button) }}
+    </div>
+    {% endif %}
+</div>
+{% endmacro %}

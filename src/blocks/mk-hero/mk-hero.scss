@@ -29,17 +29,21 @@
         gap: 12px;
     }
 
+    &__label {
+        font-weight: 300;
+        font-size: 14px;
+        line-height: 160%;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-accent-sand);
+    }
+
     &__title {
         margin: 0;
         font-weight: 300;
         font-size: 40px;
         line-height: 120%;
         text-transform: uppercase;
-    }
-
-    &__subtitle,
-    &__price {
-        color: var(--color-accent-sand);
     }
 
     &__subtitle,
@@ -52,11 +56,49 @@
         color: #cebdb0;
     }
 
+    &__prices {
+        display: flex;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    &__old-price {
+        font-weight: 300;
+        font-size: 26px;
+        line-height: 120%;
+        color: #cebdb0;
+    }
+
     &__price {
         font-family: var(--font-secondary);
         font-weight: 300;
         font-size: 40px;
         line-height: 120%;
+        color: var(--color-accent-sand);
+    }
+
+    &__timer {
+        &:not([hidden]) {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+    }
+
+    &__timer-label {
+        font-weight: 300;
+        font-size: 14px;
+        line-height: 160%;
+        color: #cebdb0;
+    }
+
+    &__timer-value {
+        font-weight: 400;
+        font-size: 26px;
+        line-height: 120%;
+        font-variant-numeric: tabular-nums;
+        color: var(--color-white);
     }
 
     &__list {
@@ -75,16 +117,15 @@
         border-top: 1px solid var(--mk-hero-border);
     }
 
-    &__item-title {
+    &__item-title,
+    &__expert-title {
         font-weight: 400;
         font-size: 26px;
         line-height: 120%;
     }
 
-    &__item-text,
-    &__note,
-    &__position {
-        color: #cebdb0;
+    &__expert-title {
+        color: var(--color-accent-sand);
     }
 
     &__footer {
@@ -103,10 +144,10 @@
 
     &__quote,
     &__name {
+        font-family: var(--font-secondary);
         font-weight: 300;
         font-size: 25px;
         line-height: 120%;
-        font-family: var(--font-secondary);
     }
 
     &__quote {
@@ -117,15 +158,69 @@
         gap: 4px;
     }
 
+    // Промо-вариант
+
+    &_layout_promo {
+        --mk-hero-border: rgba(163, 139, 105, 0.35);
+
+        gap: 24px;
+
+        .mk-hero {
+            &__main {
+                gap: 16px;
+            }
+
+            &__header {
+                gap: 20px;
+            }
+
+            &__price {
+                font-size: 36px;
+            }
+
+            &__list {
+                order: 1;
+                gap: 0;
+            }
+
+            &__item {
+                padding: 8px 0;
+            }
+
+            &__item-text {
+                color: var(--color-white);
+            }
+
+            &__expert {
+                align-items: center;
+                gap: 8px;
+                text-align: center;
+            }
+
+            &__image {
+                width: 80%;
+                max-width: 392px;
+                aspect-ratio: 392 / 460;
+                border-radius: 0;
+            }
+
+            &__author {
+                align-items: center;
+                gap: 8px;
+            }
+
+            &__position {
+                font-size: 14px;
+            }
+        }
+    }
+
     @media (min-width: 1200px) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 40px;
         align-items: start;
 
-        &__title {
-            font-size: 56px;
-        }
-
+        &__title,
         &__price {
             font-size: 56px;
         }
@@ -140,6 +235,35 @@
 
         &__quote {
             font-size: 32px;
+        }
+
+        &_layout_promo {
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+            gap: 24px;
+
+            .mk-hero {
+
+                &__main,
+                &__header {
+                    gap: 24px;
+                }
+
+                &__title {
+                    font-size: 48px;
+                }
+
+                &__price {
+                    font-size: 56px;
+                }
+
+                &__list {
+                    grid-template-columns: minmax(0, 1fr);
+                }
+
+                &__image {
+                    width: 100%;
+                }
+            }
         }
     }
 }

@@ -6,22 +6,46 @@
     color: var(--color-dark);
     font-family: var(--font-primary);
 
+    &__content {
+        min-width: 0;
+    }
+
     &__list {
         margin: 0;
         padding: 0;
         list-style: none;
     }
 
+    &__item,
+    &__description {
+        font-weight: 300;
+        font-size: 20px;
+        line-height: 1.6;
+    }
+
     &__item {
         padding: 16px 0;
         border-top: 1px solid rgba(100, 75, 45, 0.2);
-        font-weight: 300;
-        font-size: 20px;
-        line-height: 160%;
 
         &:last-child {
             padding-bottom: 0;
         }
+    }
+
+    &__gift {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(100, 75, 45, 0.2);
+    }
+
+    &__gift-title {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 400;
+        line-height: 1.2;
     }
 
     &__card {
@@ -37,7 +61,7 @@
     &__label {
         font-weight: 300;
         font-size: 14px;
-        line-height: 160%;
+        line-height: 1.6;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #5a4025;
@@ -49,7 +73,8 @@
         gap: 8px;
     }
 
-    &__old-price {
+    &__old-price,
+    &__timer {
         font-size: 16px;
         line-height: 1.6;
         font-weight: 300;
@@ -59,19 +84,19 @@
         font-family: var(--font-secondary);
         font-weight: 300;
         font-size: 56px;
-        line-height: 120%;
+        line-height: 1.2;
         color: #5a4025;
     }
 
-    &__description {
-        font-size: 20px;
-        font-weight: 300;
-        line-height: 1.6;
+    &__timer-value {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
     }
 
     &__action {
         display: flex;
         align-items: center;
+        max-width: 100%;
     }
 
     &__note {
@@ -82,14 +107,21 @@
 
     @media (min-width: 768px) {
         grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-        gap: 24px;
 
         &__item {
             padding: 12px 0;
         }
 
+        &__gift {
+            margin-top: 12px;
+        }
+
         &__card {
             padding: 24px;
         }
+    }
+
+    .button {
+        white-space: unset;
     }
 }

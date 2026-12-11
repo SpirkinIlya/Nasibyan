@@ -1,8 +1,15 @@
 {% from "blocks/button/button.njk" import button %}
 {% macro mkHero(data) %}
-<div class="mk-hero {{ data.class or '' }}">
+{% set classes = "mk-hero" %}
+{% if data.layout %} {% set classes = classes + " mk-hero_layout_" + data.layout %} {% endif %}
+
+<div class="{{ classes }} {{ data.class or '' }}">
     <div class="mk-hero__main">
         <div class="mk-hero__header">
+            {% if data.label %}
+            <div class="mk-hero__label">{{ data.label }}</div>
+            {% endif %}
+
             <h1 class="mk-hero__title">{{ data.title }}</h1>
 
             {% if data.subtitle %}
@@ -13,16 +20,33 @@
         </div>
 
         {% if data.price %}
-        <div class="mk-hero__price">{{ data.price }}</div>
+        <div class="mk-hero__prices">
+            {% if data.oldPrice %}
+            <del class="mk-hero__old-price">{{ data.oldPrice }}</del>
+            {% endif %}
+
+            <div class="mk-hero__price">{{ data.price }}</div>
+        </div>
+        {% endif %}
+
+        {% if data.deadline %}
+        <div class="mk-hero__timer" data-countdown="{{ data.deadline }}" hidden>
+            <div class="mk-hero__timer-label">
+                Цена действует ещё
+            </div>
+            <div class="mk-hero__timer-value" data-countdown-value></div>
+        </div>
         {% endif %}
 
         {% if data.items %}
         <ul class="mk-hero__list">
             {% for item in data.items %}
             <li class="mk-hero__item">
+                {% if item.title %}
                 <div class="mk-hero__item-title">
                     {{ item.title }}
                 </div>
+                {% endif %}
 
                 {% if item.text %}
                 <div class="mk-hero__item-text">
@@ -49,6 +73,12 @@
 
     {% if data.expert %}
     <div class="mk-hero__expert">
+        {% if data.expert.title %}
+        <div class="mk-hero__expert-title">
+            {{ data.expert.title }}
+        </div>
+        {% endif %}
+
         {% if data.expert.image %}
         <img class="mk-hero__image" src="{{ data.expert.image | url }}" alt="{{ data.expert.name or '' }}"
             fetchpriority="high">
