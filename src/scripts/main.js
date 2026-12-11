@@ -130,6 +130,7 @@ import '/pages/master-course/master-course.scss';
 import '/pages/master-course/master-course.js';
 import '/pages/mystery/mystery.scss';
 import '/pages/mystery/mystery.js';
+import '/pages/otnosheniya-za-predelami-straha/otnosheniya-za-predelami-straha.scss';
 import '/pages/philosophy/philosophy.scss';
 import '/pages/philosophy/philosophy.js';
 import '/pages/prodengi/prodengi.scss';

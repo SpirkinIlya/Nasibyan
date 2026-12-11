@@ -1,0 +1,260 @@
+.mk-hero_layout_course {
+    .mk-hero {
+        &__main {
+            gap: 20px;
+        }
+
+        &__subtitle {
+            font-size: 20px;
+            color: var(--color-white);
+        }
+
+        &__price {
+            font-size: 40px;
+        }
+    }
+
+    @media (min-width: 1200px) {
+        .mk-hero {
+            &__main {
+                gap: 24px;
+            }
+
+            &__price {
+                font-size: 56px;
+            }
+        }
+    }
+}
+
+.mk-list_theme_course-light {
+    color: var(--color-dark);
+    grid-template-columns: minmax(0, 1fr);
+
+    .mk-list {
+        &__item {
+            border-color: rgba(100, 75, 45, 0.2);
+        }
+
+        &__title,
+        &__text {
+            color: var(--color-dark);
+        }
+    }
+
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.mk-course-author {
+    --mk-course-author-border: rgba(128, 128, 128, 0.2);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    color: var(--color-white);
+    font-family: var(--font-primary);
+
+    &__content,
+    &__stats,
+    &__stat,
+    &__text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    &__content {
+        gap: 16px;
+    }
+
+    &__title,
+    &__lead,
+    &__text p {
+        margin: 0;
+    }
+
+    &__title {
+        color: var(--color-white);
+    }
+
+    &__lead {
+        font-size: 26px;
+        font-weight: 400;
+        line-height: 1.2;
+    }
+
+    &__text {
+        gap: 16px;
+        font-size: 20px;
+        font-weight: 300;
+        line-height: 1.6;
+    }
+
+    &__signature {
+        font-family: var(--font-secondary);
+        font-size: 25px;
+        font-weight: 300;
+        line-height: 1.2;
+    }
+
+    &__action {
+        display: flex;
+        align-items: flex-start;
+    }
+
+    &__stats {
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__stat {
+        gap: 8px;
+        padding-top: 16px;
+        border-top: 1px solid var(--mk-course-author-border);
+    }
+
+    &__value {
+        font-family: var(--font-secondary);
+        font-size: 40px;
+        font-weight: 300;
+        line-height: 1.2;
+        color: var(--color-accent-sand);
+    }
+
+    &__label {
+        font-size: 16px;
+        font-weight: 300;
+        line-height: 1.6;
+    }
+
+    @media (min-width: 1200px) {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 40px;
+
+        &__stats {
+            gap: 24px;
+        }
+
+        &__value {
+            font-size: 56px;
+        }
+    }
+}
+
+.mk-course-quote {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+    text-align: center;
+    color: var(--color-dark);
+    font-family: var(--font-secondary);
+
+    &__mark {
+        font-size: 48px;
+        line-height: 1;
+        color: #5a4025;
+    }
+
+    &__text {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 300;
+        line-height: 1.2;
+
+        p {
+            margin: 0;
+        }
+    }
+
+    @media (min-width: 1200px) {
+        &__text {
+            font-size: 48px;
+        }
+    }
+}
+
+.mk-benefits_theme_dark {
+    color: var(--color-white);
+
+    .mk-benefits__item {
+        border-color: rgba(128, 128, 128, 0.2);
+    }
+}
+
+.mk-course-result-note {
+    max-width: 996px;
+    margin: 0;
+    font-family: var(--font-secondary);
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--color-accent-sand);
+
+    @media (min-width: 1200px) {
+        font-size: 32px;
+    }
+}
+
+// Уточнения по увеличенному макету.
+.mk-hero_layout_course {
+    .mk-hero {
+        &__header {
+            order: 0;
+        }
+
+        &__footer {
+            display: contents;
+        }
+
+        &__note {
+            order: 1;
+        }
+
+        &__prices {
+            order: 2;
+        }
+
+        &__footer>.button {
+            order: 3;
+        }
+
+        &__subtitle {
+            font-weight: 400;
+            line-height: 1.2;
+        }
+    }
+
+    @media (min-width: 1200px) {
+        .mk-hero__image {
+            width: 75%;
+            max-width: 392px;
+        }
+    }
+}
+
+.mk-course-author__lead {
+    font-family: var(--font-secondary);
+    font-weight: 300;
+}
+
+.mk-course-quote__author {
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+.mk-offer_layout_course {
+    .mk-offer__gift {
+        margin-top: 12px;
+        padding-top: 0;
+        border-top: 0;
+    }
+}
